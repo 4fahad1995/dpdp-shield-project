@@ -1,10 +1,11 @@
 """Mask -> send to the LLM -> restore -> log (data types only).
-Usage: python src/proxy.py "my PAN is BNZPM2501F, draft an update request" [--dry-run]"""
+Usage: python src/proxy.py "my PAN is BNZPM2501F, draft an update request" [--dry-run] [--user=ID]"""
 import json, os, sqlite3, sys, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from detect import mask
+from store import save, embed_text
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = "https://integrate.api.nvidia.com/v1/chat/completions"
@@ -46,11 +47,12 @@ def log(user_id, destination, purpose, vault, status):
                     purpose, json.dumps(types), status))
     db.close()
 
-def ask(message, user_id="demo_user", purpose="chat", llm=call_llm):
+def ask(message, user_id="demo_user", purpose="chat", llm=call_llm, embed=embed_text):
     safe, vault = mask(message)          # vault stays in memory, never saved
     status = "failed"
     try:
         answer = llm(safe)
+        save(user_id, safe, answer, embed)   # masked text only
         status = "ok"
     finally:
         log(user_id, os.environ.get("LLM_MODEL", "unknown"), purpose, vault, status)
@@ -59,13 +61,14 @@ def ask(message, user_id="demo_user", purpose="chat", llm=call_llm):
     return safe, answer
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--dry-run"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    user = next((a[7:] for a in sys.argv if a.startswith("--user=")), "demo_user")
     if not args:
         sys.exit(__doc__)
     if "--dry-run" in sys.argv:
-        print("SENT  :", mask(args[0])[0])
+        print("SENT  :", mask(args[0], user_id=user)[0])
     else:
         load_env()
-        safe, answer = ask(args[0])
+        safe, answer = ask(args[0], user_id=user)
         print("SENT  :", safe)
         print("ANSWER:", answer)
