@@ -24,14 +24,48 @@ PAN = re.compile(r"(?<![A-Z0-9])[A-Z]{3}[ABCFGHJLPT][A-Z] ?\d{4} ?[A-Z](?![A-Z0-
 PAN_LOOSE = re.compile(r"(?<![A-Z0-9])[A-Z]{5} ?\d{4} ?[A-Z](?![A-Z0-9])", re.I)
 PAN_WORD = re.compile(r"\bpan\b|पैन", re.I)
 NUM = re.compile(r"(?<![\w+])\+?\d(?:[ -]?\d){8,17}(?!\w)")
-W = r"(?:zero|one|two|three|four|five|six|seven|eight|nine)"
-WORDS = re.compile(rf"\b{W}(?:[ -]{W}){{9}}\b", re.I)
+# Spelled-out digits and letters (English and Hindi)
+SPOKEN = {}
+for group in ("zero one two three four five six seven eight nine",
+              "शून्य एक दो तीन चार पाँच छह सात आठ नौ"):
+    SPOKEN.update({w: str(i) for i, w in enumerate(group.split())})
+SPOKEN.update({"पांच": "5", "छः": "6"})
+SPOKEN.update(zip("ए बी सी डी ई एफ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई जेड".split(),
+                  "ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+SPOKEN.update({"ज़ेड": "Z", "\u095bेड": "Z"})
+TOKEN = re.compile(r"[^\s,.;:!?।\-]+")
+
+def normalise(text):
+    """Join runs of 4+ spoken characters. Also return each new character's old position."""
+    runs, run = [], []
+    for m in TOKEN.finditer(text):
+        if m.group().lower() in SPOKEN:
+            if run and text[run[-1].end():m.start()].strip(" -"):
+                runs.append(run); run = []
+            run.append(m)
+        else:
+            runs.append(run); run = []
+    runs.append(run)
+    out, spans, last = "", [], 0
+    def keep(a, b):
+        nonlocal out
+        out += text[a:b]
+        spans.extend((i, i+1) for i in range(a, b))
+    for run in runs:
+        if len(run) < 4: continue
+        keep(last, run[0].start())
+        for m in run:
+            out += SPOKEN[m.group().lower()]
+            spans.append((m.start(), m.end()))
+        last = run[-1].end()
+    keep(last, len(text))
+    return out, spans
 
 # The closest keyword before a number decides what it probably is
 KEYS = re.compile(r"(?P<AADHAAR>aa?dh?a?ar|\buid\b|आधार)"
-                  r"|(?P<BANK_ACCOUNT>account|\ba/c\b|\bacc\b|खाता)"
+                  r"|(?P<BANK_ACCOUNT>account|\ba/c\b|\bacc\b|खाता|अकाउंट)"
                   r"|(?P<PHONE>\bph\b|phone|mobile|call|whatsapp|मोबाइल)"
-                  r"|(?P<OTHER>order|\butr\b|tracking|invoice|txn|\bpnr\b)", re.I)
+                  r"|(?P<OTHER>order|\butr\b|tracking|invoice|txn|\bpnr\b|ऑर्डर|पीएनआर|रिटर्न|ओटीपी)", re.I)
 
 def context(text, start):
     hits = list(KEYS.finditer(text[max(0, start-35):start]))
@@ -52,10 +86,13 @@ def classify(raw, ctx):
     # Indian landline: 0 + area code + number, only when a phone word is nearby
     if ctx == "PHONE" and n == 11 and digits[0] == "0":
         return "PHONE"
-    return "PHONE" if mobile else None
+    if mobile:
+        return "PHONE"
+    # Long number with no clue: hide it anyway, without guessing what it is
+    return "NUMBER" if 9 <= n <= 18 else None
 
 def detect(text):
-    t = text.translate(DEV)
+    t, spans = normalise(text.translate(DEV))
     found = []
     def add(kind, m):
         if not any(m.start() < e["end"] and m.end() > e["start"] for e in found):
@@ -64,10 +101,11 @@ def detect(text):
     for m in PAN.finditer(t): add("PAN", m)
     if PAN_WORD.search(t):
         for m in PAN_LOOSE.finditer(t): add("PAN", m)
-    for m in WORDS.finditer(t): add("PHONE", m)
     for m in NUM.finditer(t):
         kind = classify(m.group(), context(t, m.start()))
         if kind: add(kind, m)
+    for e in found:   # map back to positions in the original message
+        e["start"], e["end"] = spans[e["start"]][0], spans[e["end"]-1][1]
     return sorted(found, key=lambda e: e["start"])
 
 def mask(text):
@@ -96,6 +134,16 @@ def score(path):
         r = tp[k] / (tp[k]+fn[k]) if tp[k]+fn[k] else 0
         p = tp[k] / (tp[k]+fp[k]) if tp[k]+fp[k] else 0
         print(f"{k:14}{r:8.0%}{p:11.0%}{tp[k]+fn[k]:4}")
+    rows = [json.loads(l) for l in open(path, encoding="utf-8")]
+    gold_all = hidden = extra = 0
+    for row in rows:
+        pred = detect(row["text"])
+        for g in row["entities"]:
+            gold_all += 1
+            hidden += any(p["start"] <= g["start"] and p["end"] >= g["end"] for p in pred)
+        extra += sum(not any(p["start"] < g["end"] and g["start"] < p["end"]
+                             for g in row["entities"]) for p in pred)
+    print(f"hidden (any type): {hidden}/{gold_all}   harmless values masked: {extra}")
     for i, t in errors:
         print("CHECK", i, t)
 

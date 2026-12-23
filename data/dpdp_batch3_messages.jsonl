@@ -1,0 +1,25 @@
+{"id": "c001", "text": "भाई पैसे इसपे डाल दे: नौ आठ दो तीन चार पाँच एक शून्य नौ दो, जल्दी करना।", "entities": [{"type": "PHONE", "start": 22, "end": 58, "value": "नौ आठ दो तीन चार पाँच एक शून्य नौ दो"}]}
+{"id": "c002", "text": "yaar wo 4512 9087 3412 bhej rha hu, papa ka h, kisi ko mat dena", "entities": [{"type": "AADHAAR", "start": 8, "end": 22, "value": "4512 9087 3412"}]}
+{"id": "c003", "text": "मेरा पैन कार्ड नंबर है ए बी सी डी ई एक दो तीन चार एफ, फॉर्म में भर दे।", "entities": [{"type": "PAN", "start": 23, "end": 52, "value": "ए बी सी डी ई एक दो तीन चार एफ"}]}
+{"id": "c004", "text": "bro just send it to rohan.k99@okicici or 918010045291834 UTIB0000432 either works", "entities": [{"type": "UPI", "start": 20, "end": 37, "value": "rohan.k99@okicici"}, {"type": "BANK_ACCOUNT", "start": 41, "end": 56, "value": "918010045291834"}]}
+{"id": "c005", "text": "अरे भाई 7020 1122 33 पर कॉल कर, मेरा पुराना वाला बंद हो गया है।", "entities": [{"type": "PHONE", "start": 8, "end": 20, "value": "7020 1122 33"}]}
+{"id": "c006", "text": "bhai ye rakh: QWERT9876M aur 3412 8890 4521, dono scan karke mail kr de", "entities": [{"type": "PAN", "start": 14, "end": 24, "value": "QWERT9876M"}, {"type": "AADHAAR", "start": 29, "end": 43, "value": "3412 8890 4521"}]}
+{"id": "c007", "text": "पैसे भिजवा दे आठ आठ शून्य पाँच पाँच चार चार तीन तीन दो पर, गूगल पे चालू है।", "entities": [{"type": "PHONE", "start": 14, "end": 54, "value": "आठ आठ शून्य पाँच पाँच चार चार तीन तीन दो"}]}
+{"id": "c008", "text": "order 408-9918273-1122334 cancel ho gaya yaar, aur 839201 aaya h phone pe", "entities": []}
+{"id": "c009", "text": "मम्मी का अकाउंट लिख ले: 0043 1010 0098 765, आईएफएससी SBIN0008765 है।", "entities": [{"type": "BANK_ACCOUNT", "start": 24, "end": 42, "value": "0043 1010 0098 765"}]}
+{"id": "c010", "text": "bhai 98700-11223 pe msg mat krna, ab 91580 09988 use kr rha hu", "entities": [{"type": "PHONE", "start": 5, "end": 16, "value": "98700-11223"}, {"type": "PHONE", "start": 37, "end": 48, "value": "91580 09988"}]}
+{"id": "c011", "text": "यार मेरा आधार चार पाँच छह सात आठ नौ शून्य एक दो तीन चार पाँच है, लिंक करना है।", "entities": [{"type": "AADHAAR", "start": 14, "end": 60, "value": "चार पाँच छह सात आठ नौ शून्य एक दो तीन चार पाँच"}]}
+{"id": "c012", "text": "send 1500 to 9922334455@ybl fast, shopkeeper khada h samne", "entities": [{"type": "UPI", "start": 13, "end": 27, "value": "9922334455@ybl"}]}
+{"id": "c013", "text": "भाई टिकट का पीएनआर 8429103847 है, सीट चेक करके बता ना कन्फर्म हुई क्या।", "entities": []}
+{"id": "c014", "text": "bro note this down: HJKLP 9988 M, kal CA ko dena h return ke liye", "entities": [{"type": "PAN", "start": 20, "end": 32, "value": "HJKLP 9988 M"}]}
+{"id": "c015", "text": "अरे वो जोमैटो वाला 4920184729 अभी तक नहीं आया, डिलीवरी बॉय 7755443322 भी फोन नहीं उठा रहा।", "entities": [{"type": "PHONE", "start": 59, "end": 69, "value": "7755443322"}]}
+{"id": "c016", "text": "transfer kr de 30987654321 me, naam rajesh kumar, ifsc icic0000456", "entities": [{"type": "BANK_ACCOUNT", "start": 15, "end": 26, "value": "30987654321"}]}
+{"id": "c017", "text": "मेरा यूपीआई आईडी kiran.m_92@oksbi है, इसपे भेज दे पार्टी के पैसे।", "entities": [{"type": "UPI", "start": 17, "end": 33, "value": "kiran.m_92@oksbi"}]}
+{"id": "c018", "text": "bhai nine eight two three zero one one two two three pe whatsapp kr de location", "entities": [{"type": "PHONE", "start": 5, "end": 52, "value": "nine eight two three zero one one two two three"}]}
+{"id": "c019", "text": "पापा का पैन नंबर एम एन बी वी सी छह सात आठ नौ ज़ेड है, बैंक में देना है।", "entities": [{"type": "PAN", "start": 17, "end": 49, "value": "एम एन बी वी सी छह सात आठ नौ ज़ेड"}]}
+{"id": "c020", "text": "yaar 6543-2109-8765 aur 8123456789 dono daal diye h portal pe, dekhte h kab approve hota h", "entities": [{"type": "AADHAAR", "start": 5, "end": 19, "value": "6543-2109-8765"}, {"type": "PHONE", "start": 24, "end": 34, "value": "8123456789"}]}
+{"id": "c021", "text": "भाई ओटीपी आया है चार आठ दो नौ एक शून्य, जल्दी बता दे वरना कट जाएगा।", "entities": []}
+{"id": "c022", "text": "check krna 50100239481920 pe aaye kya paise, ref 635241987654 dikha rha h", "entities": [{"type": "BANK_ACCOUNT", "start": 11, "end": 25, "value": "50100239481920"}]}
+{"id": "c023", "text": "अरे फ्लिपकार्ट का रिटर्न आईडी OD330192837465544321 है, कूरियर वाले को दिखा देना।", "entities": []}
+{"id": "c024", "text": "bro my old one was 7001 122 334, new is +91 9422 1122 33", "entities": [{"type": "PHONE", "start": 19, "end": 31, "value": "7001 122 334"}, {"type": "PHONE", "start": 40, "end": 56, "value": "+91 9422 1122 33"}]}
+{"id": "c025", "text": "भाई ये ले दो तीन चार पाँच छः सात आठ नौ शून्य एक दो तीन, और साथ में BNZPM2501F भी रख ले।", "entities": [{"type": "AADHAAR", "start": 10, "end": 54, "value": "दो तीन चार पाँच छः सात आठ नौ शून्य एक दो तीन"}, {"type": "PAN", "start": 67, "end": 77, "value": "BNZPM2501F"}]}
