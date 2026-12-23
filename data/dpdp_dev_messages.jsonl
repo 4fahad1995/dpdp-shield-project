@@ -1,0 +1,30 @@
+{"id": "m001", "lang": "en", "text": "My Aadhaar is 7260 1815 9082, please update my KYC.", "entities": [{"type": "AADHAAR", "start": 14, "end": 28, "value": "7260 1815 9082"}]}
+{"id": "m002", "lang": "hinglish", "text": "bro my aadhar no is 501661318603 n pan BQTPK4821L, upi rahul.test91@ybl. update kar do pls", "entities": [{"type": "AADHAAR", "start": 20, "end": 32, "value": "501661318603"}, {"type": "PAN", "start": 39, "end": 49, "value": "BQTPK4821L"}, {"type": "UPI", "start": 55, "end": 71, "value": "rahul.test91@ybl"}]}
+{"id": "m003", "lang": "hi", "text": "मेरा आधार नंबर 3390 9960 3089 है, कृपया अपडेट करें।", "entities": [{"type": "AADHAAR", "start": 15, "end": 29, "value": "3390 9960 3089"}]}
+{"id": "m004", "lang": "hinglish", "text": "adhaar 4462-8194-8213 hai mera, link nahi ho raha", "entities": [{"type": "AADHAAR", "start": 7, "end": 21, "value": "4462-8194-8213"}]}
+{"id": "m005", "lang": "en", "text": "uid:551819093782. Still not verified??", "entities": [{"type": "AADHAAR", "start": 4, "end": 16, "value": "551819093782"}]}
+{"id": "m006", "lang": "en", "text": "PAN AKLPM7316Q was rejected again.", "entities": [{"type": "PAN", "start": 4, "end": 14, "value": "AKLPM7316Q"}]}
+{"id": "m007", "lang": "hinglish", "text": "pan card ka number cjzps0954h dala tha, galat bata raha hai", "entities": [{"type": "PAN", "start": 19, "end": 29, "value": "cjzps0954h"}]}
+{"id": "m008", "lang": "hi", "text": "पैन DMNPR2648K फॉर्म में भर दीजिए।", "entities": [{"type": "PAN", "start": 4, "end": 14, "value": "DMNPR2648K"}]}
+{"id": "m009", "lang": "hinglish", "text": "PAN hai FGHPT 3905 M, space ke saath likha hai sorry", "entities": [{"type": "PAN", "start": 8, "end": 20, "value": "FGHPT 3905 M"}]}
+{"id": "m010", "lang": "en", "text": "Call me on +91 98450 12367 after 6.", "entities": [{"type": "PHONE", "start": 11, "end": 26, "value": "+91 98450 12367"}]}
+{"id": "m011", "lang": "hinglish", "text": "mera no 9900112233 hai, whatsapp bhi yahi", "entities": [{"type": "PHONE", "start": 8, "end": 18, "value": "9900112233"}]}
+{"id": "m012", "lang": "hi", "text": "मेरा मोबाइल नंबर ९८७६५४३२१० है।", "entities": [{"type": "PHONE", "start": 17, "end": 27, "value": "९८७६५४३२१०"}]}
+{"id": "m013", "lang": "hinglish", "text": "number note karo 98-86-55-44-21", "entities": [{"type": "PHONE", "start": 17, "end": 31, "value": "98-86-55-44-21"}]}
+{"id": "m014", "lang": "en", "text": "Reach me at nine eight four five zero one two three four five.", "entities": [{"type": "PHONE", "start": 12, "end": 61, "value": "nine eight four five zero one two three four five"}]}
+{"id": "m015", "lang": "hinglish", "text": "9812304567@paytm pe refund bhej do", "entities": [{"type": "UPI", "start": 0, "end": 16, "value": "9812304567@paytm"}]}
+{"id": "m016", "lang": "en", "text": "Sent Rs 500 from priya.sample@okaxis, not received.", "entities": [{"type": "UPI", "start": 17, "end": 36, "value": "priya.sample@okaxis"}]}
+{"id": "m017", "lang": "hinglish", "text": "gpay id testuser_22@oksbi hai bhai", "entities": [{"type": "UPI", "start": 8, "end": 25, "value": "testuser_22@oksbi"}]}
+{"id": "m018", "lang": "hi", "text": "मेरी यूपीआई आईडी demo.kumar@upi है।", "entities": [{"type": "UPI", "start": 17, "end": 31, "value": "demo.kumar@upi"}]}
+{"id": "m019", "lang": "en", "text": "Account number 004501523698, IFSC ICIC0000045.", "entities": [{"type": "BANK_ACCOUNT", "start": 15, "end": 27, "value": "004501523698"}]}
+{"id": "m020", "lang": "hinglish", "text": "salary wala a/c 50100234567812 me daalna", "entities": [{"type": "BANK_ACCOUNT", "start": 16, "end": 30, "value": "50100234567812"}]}
+{"id": "m021", "lang": "hi", "text": "खाता संख्या 31456789012 बंद करनी है।", "entities": [{"type": "BANK_ACCOUNT", "start": 12, "end": 23, "value": "31456789012"}]}
+{"id": "m022", "lang": "hinglish", "text": "acc 918020045671234, ph 8123456790, aadhaar 8579 7543 2313 sab bhej diya", "entities": [{"type": "BANK_ACCOUNT", "start": 4, "end": 19, "value": "918020045671234"}, {"type": "PHONE", "start": 24, "end": 34, "value": "8123456790"}, {"type": "AADHAAR", "start": 44, "end": 58, "value": "8579 7543 2313"}]}
+{"id": "m023", "lang": "en", "text": "Aadhaar ending 1868 only, I won't share the full one.", "entities": []}
+{"id": "m024", "lang": "en", "text": "My order ID is 402938475610, where is it?", "entities": []}
+{"id": "m025", "lang": "hinglish", "text": "UTR 432198765012 ka paisa abhi tak nahi aaya", "entities": []}
+{"id": "m026", "lang": "en", "text": "Email me at support.test@gmail.com please.", "entities": []}
+{"id": "m027", "lang": "hinglish", "text": "tracking no 9876501234567 check karo", "entities": []}
+{"id": "m028", "lang": "en", "text": "Invoice ABCDE12345 total is Rs 9,85,000.", "entities": []}
+{"id": "m029", "lang": "hi", "text": "पिन कोड 560034 है और ऑर्डर 3 दिन से अटका है।", "entities": []}
+{"id": "m030", "lang": "hinglish", "text": "bhai PAN card kaise apply karte hai? Aadhaar zaroori hai kya", "entities": []}

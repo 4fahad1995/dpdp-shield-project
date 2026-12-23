@@ -1,0 +1,20 @@
+{"id": "f001", "text": "Hey bro, transfer the 1500 bucks to my UPI ID rahul.sharma99@okicici when you get a chance.", "entities": [{"type": "UPI", "start": 46, "end": 68, "value": "rahul.sharma99@okicici"}]}
+{"id": "f002", "text": "Mera naya number save kar le 9820012345, purana wala band ho gaya hai.", "entities": [{"type": "PHONE", "start": 29, "end": 39, "value": "9820012345"}]}
+{"id": "f003", "text": "Can you check the status of my Amazon order? The ID is 404-8392019-7482910.", "entities": []}
+{"id": "f004", "text": "Bhai KYC ke liye PAN details bhejni hai, likh le: ABCDE1234F.", "entities": [{"type": "PAN", "start": 50, "end": 60, "value": "ABCDE1234F"}]}
+{"id": "f005", "text": "Just booked our flight tickets! The PNR number is XYZ789 and booking ref is BK-9928371.", "entities": []}
+{"id": "f006", "text": "Mummy ka Aadhaar number नोट कर ले: 2345 6789 0123, form mein dalna hai.", "entities": [{"type": "AADHAAR", "start": 35, "end": 49, "value": "2345 6789 0123"}]}
+{"id": "f007", "text": "Send the rent directly to the landlord's account. Acc No: 50100239481920, IFSC: HDFC0001234.", "entities": [{"type": "BANK_ACCOUNT", "start": 58, "end": 72, "value": "50100239481920"}]}
+{"id": "f008", "text": "Bro Swiggy order late ho gaya hai, order #88291048291 track karke bata na kahan pahuncha.", "entities": []}
+{"id": "f009", "text": "Call me on +91-9123456780 once you reach the Nagpur station.", "entities": [{"type": "PHONE", "start": 11, "end": 25, "value": "+91-9123456780"}]}
+{"id": "f010", "text": "Hey, can you share Priya's email? I think it's priya.verma.test@example.com right?", "entities": []}
+{"id": "f011", "text": "Office ke reimbursement ke liye bill bheja hai, invoice number INV-2026-00492 hai.", "entities": []}
+{"id": "f012", "text": "Bhai mera UPI kaam nahi kar raha, tu 8765432109@ybl pe bhej de paise.", "entities": [{"type": "UPI", "start": 37, "end": 51, "value": "8765432109@ybl"}]}
+{"id": "f013", "text": "Here are my details for the hotel check-in: Name - Vikramaditya Singh, Aadhaar - 9876 5432 1098.", "entities": [{"type": "AADHAAR", "start": 81, "end": 95, "value": "9876 5432 1098"}]}
+{"id": "f014", "text": "Kal bank jaana hai, passbook pe account number 30928471625 likha hai, check kar lena.", "entities": [{"type": "BANK_ACCOUNT", "start": 47, "end": 58, "value": "30928471625"}]}
+{"id": "f015", "text": "Did you get the OTP? Mine just came through as 482910, don't share it with anyone lol.", "entities": []}
+{"id": "f016", "text": "Mera PAN card kho gaya hai shayad, photo mein number FGHIJ5678K dikh raha hai.", "entities": [{"type": "PAN", "start": 53, "end": 63, "value": "FGHIJ5678K"}]}
+{"id": "f017", "text": "Courier wale ka number 7001122334 hai, usko bol dena gate pe rakh de parcel.", "entities": [{"type": "PHONE", "start": 23, "end": 33, "value": "7001122334"}]}
+{"id": "f018", "text": "Hey, my Flipkart return ID is RN837492018473, let me know when the pickup guy arrives.", "entities": []}
+{"id": "f019", "text": "Papa ke account mein dalna hai: A/C 91827364554321, IFSC SBIN0004321, Name Suresh Kumar.", "entities": [{"type": "BANK_ACCOUNT", "start": 36, "end": 50, "value": "91827364554321"}]}
+{"id": "f020", "text": "Bhai gym membership ka receipt number 774829 hai, aur mera registered mobile 9988776655 hai.", "entities": [{"type": "PHONE", "start": 77, "end": 87, "value": "9988776655"}]}

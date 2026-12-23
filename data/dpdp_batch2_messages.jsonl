@@ -1,0 +1,20 @@
+{"id": "b001", "text": "bro jaldi bhej 2k upi pe... amit.k99@okaxis hai, network issue ho rha h idhar", "entities": [{"type": "UPI", "start": 28, "end": 43, "value": "amit.k99@okaxis"}]}
+{"id": "b002", "text": "arre yaar pan card ka photo blur aa rha h, number likh le: BNZPM2501F (all caps)", "entities": [{"type": "PAN", "start": 59, "end": 69, "value": "BNZPM2501F"}]}
+{"id": "b003", "text": "call kr lena 98234 51092 pe jab free ho, aur haan 7020112233 bhi mera hi h", "entities": [{"type": "PHONE", "start": 13, "end": 24, "value": "98234 51092"}, {"type": "PHONE", "start": 50, "end": 60, "value": "7020112233"}]}
+{"id": "b004", "text": "bhai aadhar no 3412-8890-4521 h mera, kal kyc krwani h bank me jaake", "entities": [{"type": "AADHAAR", "start": 15, "end": 29, "value": "3412-8890-4521"}]}
+{"id": "b005", "text": "my amzn order 407-9918273-1122334 got cancelled automatically wtf??", "entities": []}
+{"id": "b006", "text": "acc no. 918010045291834 ifsc UTIB0000432... bhej de rent aaj hi pls", "entities": [{"type": "BANK_ACCOUNT", "start": 8, "end": 23, "value": "918010045291834"}]}
+{"id": "b007", "text": "yo my new no is +919011223344, purana wala 8805544332 dad ko de diya h", "entities": [{"type": "PHONE", "start": 16, "end": 29, "value": "+919011223344"}, {"type": "PHONE", "start": 43, "end": 53, "value": "8805544332"}]}
+{"id": "b008", "text": "bhai wo zomato wala order #4920184729 abhi tak pickup nhi hua h yaar", "entities": []}
+{"id": "b009", "text": "pan - QWERT1234Y & aadhaar - 6543 2109 8765... dono verify krke bata dena", "entities": [{"type": "PAN", "start": 6, "end": 16, "value": "QWERT1234Y"}, {"type": "AADHAAR", "start": 29, "end": 43, "value": "6543 2109 8765"}]}
+{"id": "b010", "text": "send it to 9922334455@paytm, if that fails try neha.s_01@ybl", "entities": [{"type": "UPI", "start": 11, "end": 27, "value": "9922334455@paytm"}, {"type": "UPI", "start": 47, "end": 60, "value": "neha.s_01@ybl"}]}
+{"id": "b011", "text": "bhai 4500 kat gye account 004310100098765 se, txn ref 635241987654 dikha rha h", "entities": [{"type": "BANK_ACCOUNT", "start": 26, "end": 41, "value": "004310100098765"}]}
+{"id": "b012", "text": "train pnr 8429103847 h, coach B2 seat 45... status check krna zara irctc pe", "entities": []}
+{"id": "b013", "text": "hey my pan is HJKLP9988M and dob is 14/08/1998, form me bhar dena pls", "entities": [{"type": "PAN", "start": 14, "end": 24, "value": "HJKLP9988M"}]}
+{"id": "b014", "text": "adhar card 7788 9900 1122 link krna h mobile 9870011223 se, kaise hoga?", "entities": [{"type": "AADHAAR", "start": 11, "end": 25, "value": "7788 9900 1122"}, {"type": "PHONE", "start": 45, "end": 55, "value": "9870011223"}]}
+{"id": "b015", "text": "flipkart return id OD330192837465544321 h, pickup boy ka no. 7755443322 aya h msg me", "entities": [{"type": "PHONE", "start": 61, "end": 71, "value": "7755443322"}]}
+{"id": "b016", "text": "bro transfer to sbi a/c 30987654321, name- rajesh k, ifsc- sbin0008765", "entities": [{"type": "BANK_ACCOUNT", "start": 24, "end": 35, "value": "30987654321"}]}
+{"id": "b017", "text": "mera upi id kiran_m@icici kaam nhi kr rha, gpay kr de 9158009988 pe", "entities": [{"type": "UPI", "start": 12, "end": 25, "value": "kiran_m@icici"}, {"type": "PHONE", "start": 54, "end": 64, "value": "9158009988"}]}
+{"id": "b018", "text": "flight ref J8K9L0 h indigo ka, web checkin kr lena subah 6 baje ki flight h", "entities": []}
+{"id": "b019", "text": "bhai gst/pan details chahiye vendor ko: PAN- MNBVC6789Z, ph- 0712 2233445", "entities": [{"type": "PAN", "start": 45, "end": 55, "value": "MNBVC6789Z"}, {"type": "PHONE", "start": 61, "end": 73, "value": "0712 2233445"}]}
+{"id": "b020", "text": "otp 839201 aaya h tere no. pe?? jaldi bata expire ho jayega 2 min me", "entities": []}

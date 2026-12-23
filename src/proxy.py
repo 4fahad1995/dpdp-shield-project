@@ -1,0 +1,71 @@
+"""Mask -> send to the LLM -> restore -> log (data types only).
+Usage: python src/proxy.py "my PAN is BNZPM2501F, draft an update request" [--dry-run]"""
+import json, os, sqlite3, sys, urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from detect import mask
+
+ROOT = Path(__file__).resolve().parent.parent
+URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+SYSTEM = ("Some personal details are replaced by placeholders like <PAN_1>. "
+          "Copy placeholders exactly when you need them. Do not guess their values.")
+
+def load_env():
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+def call_llm(prompt):
+    for max_tokens in (4096, 8192):   # reasoning models can use up the first budget
+        body = {"model": os.environ["LLM_MODEL"], "max_tokens": max_tokens,
+                "messages": [{"role": "system", "content": SYSTEM},
+                             {"role": "user", "content": prompt}]}
+        req = urllib.request.Request(URL, json.dumps(body).encode(), {
+            "Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"],
+            "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=180) as res:
+            choice = json.load(res)["choices"][0]
+        answer = choice["message"].get("content")
+        if answer:
+            return answer
+    raise RuntimeError("Model returned an empty answer twice")
+
+def log(user_id, destination, purpose, vault, status):
+    (ROOT / "logs").mkdir(exist_ok=True)
+    types = Counter(token[1:-1].rsplit("_", 1)[0] for token in vault)
+    db = sqlite3.connect(ROOT / "logs" / "audit.db")
+    with db:
+        db.execute("CREATE TABLE IF NOT EXISTS audit(time TEXT, user_id TEXT, "
+                   "destination TEXT, purpose TEXT, masked_types TEXT, status TEXT)")
+        db.execute("INSERT INTO audit VALUES (?,?,?,?,?,?)",
+                   (datetime.now(timezone.utc).isoformat(), user_id, destination,
+                    purpose, json.dumps(types), status))
+    db.close()
+
+def ask(message, user_id="demo_user", purpose="chat", llm=call_llm):
+    safe, vault = mask(message)          # vault stays in memory, never saved
+    status = "failed"
+    try:
+        answer = llm(safe)
+        status = "ok"
+    finally:
+        log(user_id, os.environ.get("LLM_MODEL", "unknown"), purpose, vault, status)
+    for token, value in vault.items():
+        answer = answer.replace(token, value)
+    return safe, answer
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if a != "--dry-run"]
+    if not args:
+        sys.exit(__doc__)
+    if "--dry-run" in sys.argv:
+        print("SENT  :", mask(args[0])[0])
+    else:
+        load_env()
+        safe, answer = ask(args[0])
+        print("SENT  :", safe)
+        print("ANSWER:", answer)
