@@ -1,10 +1,12 @@
 """Mask -> send to the LLM -> restore -> log (data types only).
-Usage: python src/proxy.py "my PAN is BNZPM2501F, draft an update request" [--dry-run] [--user=ID]"""
+Usage: python src/proxy.py "my PAN is BNZPM2501F, draft an update request" [--dry-run] [--user=ID]
+       python src/proxy.py --chat [--dry-run] [--user=ID]"""
 import json, os, sqlite3, sys, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from detect import mask
+from chat import mask_conversation
 from store import save, embed_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,8 +25,9 @@ def load_env():
 def call_llm(prompt):
     for max_tokens in (4096, 8192):   # reasoning models can use up the first budget
         body = {"model": os.environ["LLM_MODEL"], "max_tokens": max_tokens,
-                "messages": [{"role": "system", "content": SYSTEM},
-                             {"role": "user", "content": prompt}]}
+                "messages": [{"role": "system", "content": SYSTEM}] + (
+                    prompt if isinstance(prompt, list)
+                    else [{"role": "user", "content": prompt}])}
         req = urllib.request.Request(URL, json.dumps(body).encode(), {
             "Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"],
             "Content-Type": "application/json"})
@@ -60,9 +63,71 @@ def ask(message, user_id="demo_user", purpose="chat", llm=call_llm, embed=embed_
         answer = answer.replace(token, value)
     return safe, answer
 
+class Chat:
+    """A conversation whose turns are masked together. Values never leave memory."""
+    def __init__(self, user_id="demo_user", llm=call_llm, embed=embed_text):
+        self.user_id, self.llm, self.embed = user_id, llm, embed
+        self.raw, self.replies, self.tokens = [], [], {}   # tokens: value -> placeholder
+
+    def masked_history(self):
+        safe = []
+        for text, spans in zip(self.raw, mask_conversation(self.raw)):
+            for start, end, kind in reversed(spans):
+                value = text[start:end]
+                if value not in self.tokens:
+                    n = 1 + sum(t.startswith(f"<{kind}_") for t in self.tokens.values())
+                    self.tokens[value] = f"<{kind}_{n}>"
+                text = text[:start] + self.tokens[value] + text[end:]
+            safe.append(text)
+        return safe
+
+    def send(self, message, dry_run=False):
+        self.raw.append(message)
+        safe = self.masked_history()
+        if dry_run:
+            return safe[-1], None
+        history = []
+        for i, text in enumerate(safe):
+            history.append({"role": "user", "content": text})
+            if i < len(self.replies):
+                history.append({"role": "assistant", "content": self.replies[i]})
+        used = {t: v for v, t in self.tokens.items()}
+        status = "failed"
+        try:
+            answer = self.llm(history)
+            save(self.user_id, safe[-1], answer, self.embed)   # masked text only
+            status = "ok"
+        except Exception:
+            self.raw.pop()
+            raise
+        finally:
+            log(self.user_id, os.environ.get("LLM_MODEL", "unknown"), "chat", used, status)
+        self.replies.append(answer)
+        for token, value in used.items():
+            answer = answer.replace(token, value)
+        return safe[-1], answer
+
+def chat_loop(user_id, dry_run):
+    session = Chat(user_id)
+    print("Type a message, or 'exit' to stop.")
+    while True:
+        message = input("YOU   : ").strip()
+        if message.lower() == "exit":
+            break
+        if not message:
+            continue
+        safe, answer = session.send(message, dry_run)
+        print("SENT  :", safe)
+        if answer:
+            print("ANSWER:", answer)
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     user = next((a[7:] for a in sys.argv if a.startswith("--user=")), "demo_user")
+    if "--chat" in sys.argv:
+        load_env()
+        chat_loop(user, "--dry-run" in sys.argv)
+        sys.exit()
     if not args:
         sys.exit(__doc__)
     if "--dry-run" in sys.argv:
